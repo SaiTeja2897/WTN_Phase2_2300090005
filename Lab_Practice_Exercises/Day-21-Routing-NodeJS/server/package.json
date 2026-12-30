@@ -1,0 +1,10 @@
+{
+  "name": "day-21-nodejs-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Built-in HTTP server and fs/Buffer/Streams demo for Day 21",
+  "scripts": {
+    "start": "node server.js",
+    "demo:streams": "node fs-streams-demo.js"
+  }
+}

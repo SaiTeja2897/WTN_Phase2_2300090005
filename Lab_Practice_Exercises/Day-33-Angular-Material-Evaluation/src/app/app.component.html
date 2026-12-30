@@ -1,0 +1,75 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="sidenav-brand">WTN Phase 2</div>
+    <nav class="sidenav-links">
+      <button mat-button (click)="loadStudents()">
+        <mat-icon>people</mat-icon> Students
+      </button>
+      <button mat-button (click)="openCreateDialog()">
+        <mat-icon>person_add</mat-icon> Add Student
+      </button>
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="toolbar">
+      <span>Student Management Dashboard (Angular Material)</span>
+      <span class="spacer"></span>
+      <button mat-flat-button color="accent" (click)="openCreateDialog()">
+        + Add Student
+      </button>
+    </mat-toolbar>
+
+    <div class="content">
+      <div class="top-bar">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Search Students</mat-label>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Filter by name, dept, or email" />
+        </mat-form-field>
+        <span class="status">{{ statusMessage }}</span>
+      </div>
+
+      <div class="table-wrapper mat-elevation-z2">
+        <table mat-table [dataSource]="dataSource" matSort>
+          <ng-container matColumnDef="studentId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+            <td mat-cell *matCellDef="let s">{{ s.studentId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="studentName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+            <td mat-cell *matCellDef="let s">{{ s.studentName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="department">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+            <td mat-cell *matCellDef="let s">{{ s.department }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+            <td mat-cell *matCellDef="let s">{{ s.email }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="marks">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Marks</th>
+            <td mat-cell *matCellDef="let s">{{ s.marks }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let s">
+              <button mat-button color="primary" (click)="openEditDialog(s)">Edit</button>
+              <button mat-button color="warn" (click)="deleteStudent(s.studentId!)">Delete</button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+      </div>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

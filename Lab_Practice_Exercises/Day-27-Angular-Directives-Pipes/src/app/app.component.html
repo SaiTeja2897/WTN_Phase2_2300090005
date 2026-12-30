@@ -1,0 +1,86 @@
+<div class="container">
+  <header class="header">
+    <h1>Day 27 - Angular Directives &amp; Built-in Pipes</h1>
+    <p>Control Flow (&#64;if, &#64;for, &#64;switch), Structural Directives (*ngIf, *ngFor, *ngSwitch), ngClass, ngStyle &amp; Pipes</p>
+  </header>
+
+  <section class="toolbar card">
+    <div>
+      <label for="deptFilter"><strong>Filter by Department:</strong></label>
+      <select id="deptFilter" [(ngModel)]="selectedDepartment">
+        @for (dept of departments; track dept) {
+          <option [value]="dept">{{ dept }}</option>
+        }
+      </select>
+    </div>
+
+    <button (click)="showLegacyDirectives = !showLegacyDirectives">
+      {{ showLegacyDirectives ? 'Hide' : 'Show' }} Traditional *ngIf / *ngFor / *ngSwitch Demo
+    </button>
+  </section>
+
+  <!-- Modern Angular Control Flow (@if, @for, @switch) + Attribute Directives + Pipes -->
+  <section class="card">
+    <h2>Student List (Modern &#64;if / &#64;for / &#64;switch + Pipes)</h2>
+
+    @if (filteredStudents.length === 0) {
+      <p class="empty">No students found in the selected department.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name (UpperCasePipe)</th>
+            <th>Department</th>
+            <th>Email (LowerCasePipe)</th>
+            <th>Marks (DecimalPipe)</th>
+            <th>Scholarship (CurrencyPipe)</th>
+            <th>Enrolled (DatePipe)</th>
+            <th>Tier (&#64;switch)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of filteredStudents; track student.id) {
+            <tr [ngClass]="{ 'top-scorer': student.marks >= 90 }">
+              <td>{{ student.id }}</td>
+              <td>{{ student.name | uppercase }}</td>
+              <td>{{ student.department }}</td>
+              <td>{{ student.email | lowercase }}</td>
+              <td [ngStyle]="{ 'font-weight': 'bold', color: student.marks >= 85 ? '#059669' : '#d97706' }">
+                {{ student.marks | number:'1.1-2' }}%
+              </td>
+              <td>{{ student.scholarship | currency:'INR':'symbol':'1.0-0' }}</td>
+              <td>{{ student.enrolledDate | date:'mediumDate' }}</td>
+              <td>
+                @switch (student.gradeTier) {
+                  @case ('Distinction') {
+                    <span class="badge distinction">Distinction</span>
+                  }
+                  @case ('First') {
+                    <span class="badge first">First Class</span>
+                  }
+                  @default {
+                    <span class="badge pass">Pass</span>
+                  }
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+
+  <!-- Traditional Structural Directives (*ngIf, *ngFor, *ngSwitch) -->
+  <section class="card" *ngIf="showLegacyDirectives">
+    <h2>Traditional Structural Directives (*ngIf, *ngFor, *ngSwitch)</h2>
+    <ul class="legacy-list">
+      <li *ngFor="let student of filteredStudents" [ngSwitch]="student.gradeTier">
+        <strong>{{ student.name }}</strong> ({{ student.department }}) —
+        <span *ngSwitchCase="'Distinction'" class="badge distinction">Distinction</span>
+        <span *ngSwitchCase="'First'" class="badge first">First Class</span>
+        <span *ngSwitchDefault class="badge pass">Pass</span>
+      </li>
+    </ul>
+  </section>
+</div>

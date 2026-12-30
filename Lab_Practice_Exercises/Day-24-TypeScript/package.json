@@ -1,0 +1,17 @@
+{
+  "name": "day-24-typescript",
+  "version": "1.0.0",
+  "description": "Day 24 - TypeScript Fundamentals for Student Management",
+  "main": "dist/student.js",
+  "scripts": {
+    "build": "tsc",
+    "start:basics": "tsc && node dist/basics.js",
+    "start:student": "tsc && node dist/student.js"
+  },
+  "author": "Basava Sai Teja",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.0"
+  }
+}

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+target/
+**/target/
+dist/
+**/dist/
+.angular/
+**/.angular/
+build/
+
+# Local databases & runtime data
+Capstone_Project/busgo/backend/data/
+*.mv.db
+*.trace.db
+
+# Logs & temp files
+*.log
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

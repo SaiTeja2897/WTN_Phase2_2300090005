@@ -1,0 +1,83 @@
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.header {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+}
+.header h1 { margin: 0 0 0.25rem; font-size: 1.45rem; }
+.header p { margin: 0; opacity: 0.9; font-size: 0.92rem; }
+
+.card {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.25rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+select {
+  margin-left: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th, td {
+  padding: 0.7rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.top-scorer {
+  background-color: #f0fdf4;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.distinction { background: #dcfce7; color: #166534; }
+.first { background: #dbeafe; color: #1e40af; }
+.pass { background: #fef3c7; color: #92400e; }
+
+.legacy-list {
+  padding-left: 1.25rem;
+  line-height: 2;
+}

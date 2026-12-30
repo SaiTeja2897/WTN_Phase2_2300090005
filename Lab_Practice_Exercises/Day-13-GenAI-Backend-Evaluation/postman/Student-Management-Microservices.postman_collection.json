@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Student Management Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for Student, Course, Marks, API Gateway, Resilience4J, and Kafka endpoints."
+  },
+  "item": [
+    {
+      "name": "1. Create Course (via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseCode\": \"CS101\",\n  \"courseName\": \"Spring Boot Microservices\",\n  \"credits\": 4,\n  \"department\": \"CSE\"\n}"
+        },
+        "url": "http://localhost:8080/api/courses"
+      }
+    },
+    {
+      "name": "2. Register Student (via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Basava Sai Teja\",\n  \"email\": \"teja@example.com\",\n  \"department\": \"CSE\",\n  \"courseId\": 1\n}"
+        },
+        "url": "http://localhost:8080/api/students"
+      }
+    },
+    {
+      "name": "3. Get Student with Course (Feign / Gateway)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students/1"
+      }
+    },
+    {
+      "name": "4. Record Marks (via Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 1,\n  \"score\": 94\n}"
+        },
+        "url": "http://localhost:8080/api/marks"
+      }
+    },
+    {
+      "name": "5. Get Marks Details (Feign)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks/1/details"
+      }
+    },
+    {
+      "name": "6. Test Circuit Breaker Fallback",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/students/1/course/1?fail=true"
+      }
+    },
+    {
+      "name": "7. Actuator Circuit Breaker Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/actuator/health"
+      }
+    }
+  ]
+}

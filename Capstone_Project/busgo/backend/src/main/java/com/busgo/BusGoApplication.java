@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 
 @SpringBootApplication
 @RestController
+@CrossOrigin(origins = {
+    "https://capstoneproject-cq6l3yqvw-og-32c7.vercel.app"
+})
 @RequestMapping("/api/data")
 public class BusGoApplication {
     private static final Pattern VALID_KEY = Pattern.compile("^[a-zA-Z0-9_-]{1,60}$");

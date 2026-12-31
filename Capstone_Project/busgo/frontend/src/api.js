@@ -33,7 +33,9 @@ export async function loadData() {
     }
   }
 
-  return Object.keys(data).length ? data : null;
+  const REQUIRED = ['settings', 'users', 'buses'];
+  const hasCore = REQUIRED.every(k => Object.prototype.hasOwnProperty.call(data, k));
+  return hasCore ? data : null;
 }
 
 export function saveData(state) {

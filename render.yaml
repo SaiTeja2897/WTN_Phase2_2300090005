@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: busgo-capstone
+    runtime: docker
+    dockerfilePath: ./Capstone_Project/busgo/Dockerfile
+    dockerContext: ./Capstone_Project/busgo
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8085

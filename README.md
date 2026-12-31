@@ -46,6 +46,11 @@ Each lab folder includes its source code, `README.md`, and a `screenshots/` fold
 
 A full-stack bus booking web application built with **React (Vite)**, **Spring Boot (Java 17+)**, and **SQL (H2 by default, optional MySQL)**.
 
+### Live Deployment
+- **User app:** https://capstoneproject-bice.vercel.app/
+- **Admin panel:** https://capstoneproject-bice.vercel.app/admin.html
+- **Backend API:** https://main-wtn-phase2-2300090005-basavas-workspace.light-cloud.io/api/data
+
 ### Prerequisites
 - Java 17+
 - Maven
@@ -68,8 +73,8 @@ A full-stack bus booking web application built with **React (Vite)**, **Spring B
    ```
 
 3. **Open in browser:**
-   - **User app:** `http://localhost:5173/`
-   - **Admin panel:** `http://localhost:5173/admin.html`
+   - **User app:** https://capstoneproject-bice.vercel.app/
+   - **Admin panel:** https://capstoneproject-bice.vercel.app/admin.html
 
 Alternatively, on Windows you can double-click `Capstone_Project/busgo/start-windows.bat`.
 

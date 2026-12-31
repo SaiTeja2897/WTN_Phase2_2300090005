@@ -4,10 +4,13 @@ const synced = {};
 let queue = Promise.resolve();
 let alertShown = false;
 
-// Connect to the deployed Spring Boot backend
+// In local dev, use Vite's /api proxy to localhost:8085 unless VITE_API_BASE_URL is explicitly set.
+// In production builds, use VITE_API_BASE_URL or the deployed Spring Boot backend.
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  'https://main-wtn-phase2-2300090005-basavas-workspace.light-cloud.io'
+  (import.meta.env.DEV
+    ? ''
+    : 'https://main-wtn-phase2-2300090005-basavas-workspace.light-cloud.io')
 ).replace(/\/+$/, '');
 
 export async function loadData() {

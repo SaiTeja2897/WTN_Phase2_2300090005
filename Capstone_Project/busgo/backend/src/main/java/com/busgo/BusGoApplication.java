@@ -12,8 +12,9 @@ import org.springframework.web.bind.annotation.*;
 
 @SpringBootApplication
 @RestController
-@CrossOrigin(origins = {
-    "https://capstoneproject-cq6l3yqvw-og-32c7.vercel.app"
+@CrossOrigin(originPatterns = {
+    "https://*.vercel.app",
+    "http://localhost:*"
 })
 @RequestMapping("/api/data")
 public class BusGoApplication {
